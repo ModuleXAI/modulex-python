@@ -217,9 +217,9 @@ result = await client.dashboard.users(
 )
 
 print(f"Total members:     {result['total']}")
-print(f"Seat limit:        {result['max_seats']}")
 print(f"Pending invites:   {result['invitation_count']}")
-print(f"Remaining seats:   {result['max_seats'] - result['total']}")
+if result["max_seats"] is not None:
+    print(f"Workspace member limit: {result['max_seats']}")
 
 for user in result["users"]:
     print(f"  {user['email']} — {user.get('role')} — joined: {user['created_at'][:10]}")
