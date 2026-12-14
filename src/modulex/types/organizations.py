@@ -85,19 +85,6 @@ class RoleUpdateResponse(ModulexModel):
     new_role: Optional[str] = None
 
 
-class InvitePreviewResponse(ModulexModel):
-    """Response from POST /organizations/invite/preview (seat proration)."""
-
-    preview_available: bool = False
-    reason: Optional[str] = None
-    interval: Optional[str] = None
-    new_quantity: Optional[int] = None
-    amount_due: Optional[float] = None
-    currency: Optional[str] = None
-    proration_line_amount: Optional[float] = None
-    immediate: Optional[bool] = None
-
-
 class VisibilityModel(ModulexModel):
     """A model entry inside the per-org LLM model visibility map."""
 

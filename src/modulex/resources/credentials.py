@@ -6,7 +6,6 @@ import builtins
 from typing import Any
 
 from modulex._base import _BaseResource
-from modulex._streaming import EventSourceStream
 from modulex.types.credentials import (
     AuditEntry,
     CredentialDetailResponse,
@@ -75,7 +74,7 @@ class Credentials(_BaseResource):
         The backend infers the credential type from ``auth_data``/``auth_type``:
         ``auth_data['api_key']`` -> API key; ``auth_data['token'|'bearer_token']``
         -> bearer; ``auth_data['access_token']`` + ``oauth_config`` -> OAuth2;
-        ``auth_type='modulex_key'`` / ``'custom'``. For OAuth2 you must pass
+        use ``auth_type='custom'`` for custom auth. For OAuth2 you must pass
         ``oauth_config`` (e.g. {client_id, client_secret, ...}). To register an MCP
         server, prefer :meth:`create_mcp_server`.
         """
@@ -292,12 +291,4 @@ class Credentials(_BaseResource):
                 f"/credentials/{credential_id}/mcp-tools",
                 organization_id=organization_id,
             )
-        )
-
-    def bulk_modulex_keys_stream(self, *, organization_id: str | None = None) -> EventSourceStream:
-        """Open an SSE stream to receive bulk ModuleX key data."""
-        return self._stream_sse(
-            "/credentials/bulk-modulex-keys/stream",
-            method="POST",
-            organization_id=organization_id,
         )

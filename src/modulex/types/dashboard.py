@@ -70,21 +70,6 @@ class LogsResponse(ModulexModel):
 # --- Analytics: overview ----------------------------------------------------
 
 
-class CurrentMonthCreditUsage(ModulexModel):
-    """Credit usage for the current billing month."""
-
-    used_credit: float = 0.0
-    max_credit: Optional[float] = None
-    next_reset_date: Optional[str] = None
-
-
-class SubscriptionPeriod(ModulexModel):
-    """Current subscription billing period."""
-
-    current_period_start: Optional[str] = None
-    current_period_end: Optional[str] = None
-
-
 class CredentialUsageLogEntry(ModulexModel):
     """A single credential-usage log row (overview.credential_usage_logs[])."""
 
@@ -104,8 +89,6 @@ class OverviewData(ModulexModel):
     configured_integrations_count: int = 0
     total_integrations_count: int = 0
     total_credentials_count: int = 0
-    current_month_credit_usage: Optional[CurrentMonthCreditUsage] = None
-    subscription: Optional[SubscriptionPeriod] = None
     credential_usage_logs: list[CredentialUsageLogEntry] = Field(default_factory=list)
 
 
@@ -151,7 +134,6 @@ class AnalyticsToolsData(ModulexModel):
 
     total_tool_executions: int = 0
     current_month_total_tool_executions: int = 0
-    current_month_credit_usage: Optional[CurrentMonthCreditUsage] = None
     success_rate: float = 0.0
     most_used_action: Optional[MostUsedAction] = None
     configured_integrations_count: int = 0
@@ -195,7 +177,6 @@ class AnalyticsLLMUsageData(ModulexModel):
 
     total_llm_call: int = 0
     current_month_total_llm_call: int = 0
-    current_month_credit_usage: Optional[CurrentMonthCreditUsage] = None
     request_success_rate: float = 0.0
     total_completion_tokens: int = 0
     total_prompt_tokens: int = 0
@@ -230,7 +211,6 @@ class DashboardUserEntry(ModulexModel):
     created_at: Optional[str] = None
     updated_at: Optional[str] = None
     last_active_at: Optional[str] = None
-    current_month_credit_usage: float = 0.0
     # Invitation-only fields
     is_invitation: bool = False
     invitation_status: Optional[str] = None

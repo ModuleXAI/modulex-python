@@ -93,7 +93,7 @@ except PermissionError:
 
 ## Analytics Overview
 
-Retrieve a high-level overview of organization activity including member counts, integration usage, and credit consumption.
+Retrieve a high-level overview of organization activity including member counts, integrations, and credential usage.
 
 <ParamField query="limit" type="integer" optional>
   Credential usage log entries to include. Default: `20`.
@@ -107,15 +107,9 @@ print(f"Active members:       {overview['active_member_count']}")
 print(f"Configured integrations: {overview['configured_integrations_count']}")
 print(f"Total integrations:   {overview['total_integrations_count']}")
 print(f"Total credentials:    {overview['total_credentials_count']}")
-print(f"Credits this week:    {overview['current_week_credit_usage']:.2f}")
-
-subscription = overview.get("subscription", {})
-if subscription:
-    print(f"Plan: {subscription.get('plan_name')} — Status: {subscription.get('status')}")
-
 # Recent credential usage
 for entry in overview.get("credential_usage_logs", []):
-    print(f"  {entry.get('integration_name')}: {entry.get('call_count')} calls")
+    print(entry.get("integration_name"), entry.get("executed_at"), entry.get("success"))
 ```
 
 ---

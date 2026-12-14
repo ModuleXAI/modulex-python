@@ -5,6 +5,12 @@ All notable changes to the ModuleX Python SDK will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-13
+
+- The client defaults to `http://localhost:8080/backend`. Set `MODULEX_BASE_URL` or pass `base_url` to connect to another installation.
+- Removed subscription, managed credential provisioning, and invitation cost preview methods. Use credentials from your own providers.
+- Dashboard response types follow the self-hosted API.
+
 ## [1.0.0] - 2026-06-19
 
 Major release realigning the SDK with the current platform API. **Breaking.**

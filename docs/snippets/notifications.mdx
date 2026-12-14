@@ -110,7 +110,7 @@ result = await client.notifications.create(
         "Please update it to avoid workflow disruptions."
     ),
     notified_to="user-uuid-here",
-    notification_url="https://app.modulex.dev/credentials/cred-uuid-here",
+    notification_url="https://modulex.example.com/credentials/cred-uuid-here",
     expires_at="2026-03-16T00:00:00Z",
 )
 print(f"Targeted notification sent to user: {result.get('notified_to')}")

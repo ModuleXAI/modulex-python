@@ -84,7 +84,7 @@ class FreeTextRequest(UserInputRequestBase):
 
 
 class CredentialAuthOption(ModulexModel):
-    auth_type: Literal["oauth2", "api_key", "bearer_token", "modulex_key", "custom"]
+    auth_type: Literal["oauth2", "api_key", "bearer_token", "custom"]
     display_name: str
     fields: Optional[list[dict[str, Any]]] = None
     oauth_initiate_endpoint: Optional[str] = None

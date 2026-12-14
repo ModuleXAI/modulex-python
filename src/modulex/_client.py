@@ -24,7 +24,6 @@ if TYPE_CHECKING:
     from modulex.resources.notifications import Notifications
     from modulex.resources.organizations import Organizations
     from modulex.resources.schedules import Schedules
-    from modulex.resources.subscriptions import Subscriptions
     from modulex.resources.system import System
     from modulex.resources.workflows import Workflows
 
@@ -79,7 +78,6 @@ class Modulex:
         self._composer: object | None = None
         self._assistant: object | None = None
         self._dashboard: object | None = None
-        self._subscriptions: object | None = None
         self._notifications: object | None = None
         self._api_keys: object | None = None
         self._system: object | None = None
@@ -202,15 +200,6 @@ class Modulex:
 
             self._dashboard = Dashboard(self)
         return self._dashboard  # type: ignore[return-value]
-
-    @property
-    def subscriptions(self) -> Subscriptions:
-        """Access subscription endpoints."""
-        if self._subscriptions is None:
-            from modulex.resources.subscriptions import Subscriptions
-
-            self._subscriptions = Subscriptions(self)
-        return self._subscriptions  # type: ignore[return-value]
 
     @property
     def notifications(self) -> Notifications:

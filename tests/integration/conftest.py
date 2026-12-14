@@ -3,7 +3,7 @@
 Requires environment variables:
   MODULEX_API_KEY     — API key for authentication (required)
   MODULEX_ORG_ID      — Organization ID (required)
-  MODULEX_BASE_URL    — API base URL (default: https://api.staging.modulex.dev)
+  MODULEX_BASE_URL    — API base URL (default: http://localhost:8080/backend)
   MODULEX_TEST_WORKFLOW_ID  — Existing workflow ID for execution tests (optional)
 """
 
@@ -39,7 +39,7 @@ except ImportError:
 
 MODULEX_API_KEY = os.environ.get("MODULEX_API_KEY", "")
 MODULEX_ORG_ID = os.environ.get("MODULEX_ORG_ID", "")
-MODULEX_BASE_URL = os.environ.get("MODULEX_BASE_URL", "https://api.staging.modulex.dev")
+MODULEX_BASE_URL = os.environ.get("MODULEX_BASE_URL", "http://localhost:8080/backend")
 MODULEX_TEST_WORKFLOW_ID = os.environ.get("MODULEX_TEST_WORKFLOW_ID", "")
 
 _MISSING_ENV = not MODULEX_API_KEY or not MODULEX_ORG_ID

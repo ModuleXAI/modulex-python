@@ -16,7 +16,7 @@ except ModuleNotFoundError:
 
 @pytest.fixture
 def base_url() -> str:
-    return "https://api.modulex.dev"
+    return "http://localhost:8080/backend"
 
 
 @pytest.fixture

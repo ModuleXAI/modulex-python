@@ -5,14 +5,16 @@ from __future__ import annotations
 import pytest
 
 from modulex import Modulex
-from modulex._config import DEFAULT_BASE_URL, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT
+from modulex._config import DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT
 
 
 class TestClientInit:
-    def test_basic_init(self) -> None:
+    def test_basic_init(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.delenv("MODULEX_BASE_URL", raising=False)
+        monkeypatch.delenv("MODULEX_ORGANIZATION_ID", raising=False)
         client = Modulex(api_key="mx_live_test")
         assert client._config.api_key == "mx_live_test"
-        assert client._config.base_url == DEFAULT_BASE_URL
+        assert client._config.base_url == "http://localhost:8080/backend"
         assert client._config.timeout == DEFAULT_TIMEOUT
         assert client._config.max_retries == DEFAULT_MAX_RETRIES
         assert client._config.organization_id is None
@@ -79,11 +81,10 @@ class TestResourceAccess:
             client.composer,
             client.assistant,
             client.dashboard,
-            client.subscriptions,
             client.notifications,
             client.api_keys,
             client.system,
             client.organizations,
         ]
-        assert len(resources) == 17
+        assert len(resources) == 16
         assert all(r is not None for r in resources)

@@ -19,6 +19,7 @@ pip install modulex-python
 import asyncio
 from modulex import Modulex
 
+
 async def main():
     async with Modulex(
         api_key="mx_live_...",
@@ -33,12 +34,13 @@ async def main():
         for wf in workflows["workflows"]:
             print(f"  {wf['name']}")
 
+
 asyncio.run(main())
 ```
 
 ## Authentication
 
-Get your API key from the [ModuleX Dashboard](https://app.modulex.dev). Keys use the `mx_live_` prefix.
+Create an API key in **Settings → API Keys** on your ModuleX instance. Keys use the `mx_live_` prefix.
 
 ```python
 from modulex import Modulex
@@ -48,6 +50,7 @@ client = Modulex(api_key="mx_live_...")
 
 # Or use environment variable
 import os
+
 client = Modulex(api_key=os.environ["MODULEX_API_KEY"])
 ```
 
@@ -65,13 +68,16 @@ workflows = await client.workflows.list(organization_id="other-org-uuid")
 
 ## Configuration
 
+The SDK defaults to `http://localhost:8080/backend`. For a server installation, set
+`MODULEX_BASE_URL` or pass `base_url` with your instance address ending in `/backend`.
+
 ```python
 client = Modulex(
     api_key="mx_live_...",
-    organization_id="org-uuid",           # Default organization
-    base_url="https://api.modulex.dev",   # API base URL
-    timeout=30.0,                         # Request timeout (seconds)
-    max_retries=3,                        # Retry count for transient errors
+    organization_id="org-uuid",  # Default organization
+    base_url="https://modulex.example.com/backend",  # Your instance API
+    timeout=30.0,  # Request timeout (seconds)
+    max_retries=3,  # Retry count for transient errors
 )
 ```
 
@@ -283,7 +289,7 @@ async for event in client.composer.listen(result.composer_chat_id, result.run_id
     elif event.is_terminal:
         break
 
-chats = await client.composer.list(limit=20)        # cursor-paginated
+chats = await client.composer.list(limit=20)  # cursor-paginated
 await client.composer.save(result.composer_chat_id)  # or .revert(...)
 ```
 
@@ -292,9 +298,14 @@ await client.composer.save(result.composer_chat_id)  # or .revert(...)
 Shares the HITL contract with the composer. All endpoints are available to any org member.
 
 ```python
-result = await client.assistant.chat("Summarize my latest runs", llm=ComposerLLMConfig(
-    integration_name="openai", provider_id="openai", model_id="gpt-4o-mini",
-))
+result = await client.assistant.chat(
+    "Summarize my latest runs",
+    llm=ComposerLLMConfig(
+        integration_name="openai",
+        provider_id="openai",
+        model_id="gpt-4o-mini",
+    ),
+)
 async for event in client.assistant.listen(result.chat_id, result.run_id):
     if event.event == "response_chunk":
         print(event.data.get("data", {}).get("text", ""), end="")
@@ -314,10 +325,6 @@ llms = await client.organizations.llms()
 logs = await client.dashboard.logs(category="CREDENTIALS")
 overview = await client.dashboard.analytics_overview()
 users = await client.dashboard.users(search="john")
-
-# Subscriptions
-plans = await client.subscriptions.organization_plans()
-billing = await client.subscriptions.organization_billing()
 
 # Notifications
 notifications = await client.notifications.list()
@@ -361,20 +368,6 @@ except ModulexError as e:
     print(f"API error ({e.status_code}): {e.message}")
 ```
 
-Usage/billing denials (quota, credit, wallet) are surfaced structurally via `BillingError` and its
-subclasses, which expose `code`, `layer`, `key`, `current`, `limit`, and `reason`:
-
-```python
-from modulex import BillingError, CreditExhaustedError
-
-try:
-    await client.executions.run(workflow_id="wf")
-except CreditExhaustedError as e:           # 402, layer="credit"
-    print(f"Out of credits: {e.current}/{e.limit}")
-except BillingError as e:                   # any quota/credit/wallet denial
-    print(f"Denied ({e.layer}/{e.code}): {e.reason}")
-```
-
 ### Exception Hierarchy
 
 | Exception | HTTP Status | Description |
@@ -382,7 +375,7 @@ except BillingError as e:                   # any quota/credit/wallet denial
 | `ModulexError` | — | Base exception |
 | `BadRequestError` | 400 | Malformed request |
 | `AuthenticationError` | 401 | Invalid/missing auth |
-| `PaymentRequiredError` | 402 | Payment required (billing) |
+| `PaymentRequiredError` | 402 | HTTP payment required response |
 | `PermissionError` | 403 | Insufficient permissions |
 | `NotFoundError` | 404 | Resource not found |
 | `ConflictError` | 409 | Resource conflict |
@@ -393,8 +386,6 @@ except BillingError as e:                   # any quota/credit/wallet denial
 | `ServiceUnavailableError` | 503 | Service unavailable |
 | `BillingError` | 402/403/429 | Usage denial (base) — `code`/`layer`/`reason` |
 | `QuotaExceededError` | 403 | Quota exceeded (`layer="quota"`) |
-| `CreditExhaustedError` | 402 | Credit plan exhausted (`layer="credit"`) |
-| `WalletError` | 402 | Wallet overage denied (`layer="wallet"`) |
 | `StreamError` | — | SSE stream error |
 | `TimeoutError` | — | Request timeout |
 
@@ -412,8 +403,8 @@ from modulex.types import (
     EdgeDefinition,
     LLMConfig,
     RunResponse,
-    AsyncPage,        # typed auto-pagination (e.g. executions.iter_runs)
-    ModulexModel,     # base class for all response models
+    AsyncPage,  # typed auto-pagination (e.g. executions.iter_runs)
+    ModulexModel,  # base class for all response models
 )
 ```
 
