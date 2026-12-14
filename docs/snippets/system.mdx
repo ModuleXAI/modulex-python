@@ -43,7 +43,7 @@ try:
         print(f"API degraded: {health.get('message')}")
 
 except ServiceUnavailableError:
-    print("API is currently unavailable — check https://status.modulex.dev")
+    print("Check the readiness and logs of your ModuleX installation")
 ```
 
 ### Health Check in a Deployment Pipeline
