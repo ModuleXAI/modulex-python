@@ -8,7 +8,6 @@ from modulex._base import _BaseResource
 from modulex.types.organizations import (
     CancelInvitationResponse,
     ComposerLLMResponse,
-    InvitePreviewResponse,
     InviteResponse,
     LLMListResponse,
     LLMModelVisibilityResponse,
@@ -52,17 +51,6 @@ class Organizations(_BaseResource):
             body["invitation_message"] = invitation_message
         return InviteResponse.model_validate(
             await self._post("/organizations/invite", json=body, organization_id=organization_id)
-        )
-
-    async def preview_invite(self, *, organization_id: str | None = None) -> InvitePreviewResponse:
-        """Preview the prorated cost of adding one seat before sending an invite.
-
-        Returns {preview_available: False, reason} on a free plan, otherwise
-        {preview_available: True, interval, new_quantity, amount_due, currency,
-        proration_line_amount, immediate}. Requires admin/owner.
-        """
-        return InvitePreviewResponse.model_validate(
-            await self._post("/organizations/invite/preview", organization_id=organization_id)
         )
 
     async def get_settings(self, *, organization_id: str | None = None) -> OrgSettingsResponse:

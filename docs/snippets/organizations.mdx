@@ -99,10 +99,6 @@ Send an email invitation to join the organization.
   Optional personalized message included in the invitation email.
 </ParamField>
 
-<Warning>
-  Invitations are subject to your subscription's seat limit. If the organization is at capacity, the invitation will be rejected with a `BadRequestError`.
-</Warning>
-
 ```python
 from modulex import BadRequestError, ConflictError
 
@@ -119,7 +115,7 @@ try:
 except ConflictError:
     print("This user is already a member or has a pending invitation")
 except BadRequestError as e:
-    print(f"Cannot invite: {e.message}")  # e.g., seat limit reached
+    print(f"Cannot invite: {e.message}")
 ```
 
 ---

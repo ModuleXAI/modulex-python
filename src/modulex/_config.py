@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-DEFAULT_BASE_URL = "https://api.modulex.dev"
+DEFAULT_BASE_URL = "http://localhost:8080/backend"
 DEFAULT_TIMEOUT = 30.0
 DEFAULT_MAX_RETRIES = 3
 

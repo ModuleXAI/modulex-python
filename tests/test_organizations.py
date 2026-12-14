@@ -13,17 +13,6 @@ from modulex import Modulex
 
 @pytest.mark.asyncio
 class TestOrganizationSettings:
-    async def test_preview_invite(self, client: Modulex, mock_api: respx.MockRouter) -> None:
-        mock_api.post("/organizations/invite/preview").mock(
-            return_value=httpx.Response(
-                200,
-                json={"preview_available": True, "interval": "month", "new_quantity": 4, "amount_due": 74.94},
-            )
-        )
-        result = await client.organizations.preview_invite()
-        assert result["preview_available"] is True
-        assert result["amount_due"] == 74.94
-
     async def test_get_settings(self, client: Modulex, mock_api: respx.MockRouter) -> None:
         mock_api.get("/organizations/settings").mock(
             return_value=httpx.Response(200, json={"llm_model_visibility": {}, "composer_llm": None})

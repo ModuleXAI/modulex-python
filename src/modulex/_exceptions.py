@@ -97,13 +97,10 @@ class TimeoutError(ModulexError):
 
 
 class BillingError(ModulexError):
-    """Base class for billing / quota / credit / wallet denials.
+    """Structured denial with usage-limit details, including earlier server responses.
 
-    The ModuleX backend returns a *structured denial envelope* (top-level, NOT
-    under ``detail``) for usage gating: ``{code, layer, key, current, limit, reason}``.
-    The ``layer`` determines the HTTP status (quota -> 403, rate -> 429,
-    credit/wallet -> 402). This class surfaces those fields structurally instead
-    of collapsing them into an opaque message.
+    Exposes the fields in the server error envelope:
+    ``{code, layer, key, current, limit, reason}``.
     """
 
     def __init__(
@@ -140,11 +137,11 @@ class QuotaExceededError(BillingError):
 
 
 class CreditExhaustedError(BillingError):
-    """Raised when the credit plan is exhausted (layer="credit", HTTP 402)."""
+    """Compatibility with earlier HTTP 402 responses that report a credit limit."""
 
 
 class WalletError(BillingError):
-    """Raised for wallet overage denials (layer="wallet", HTTP 402)."""
+    """Compatibility with earlier HTTP 402 responses that report a wallet limit."""
 
 
 _STATUS_CODE_MAP: dict[int, type[ModulexError]] = {
